@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TradeFront | Modern websites for HVAC and home service businesses</title>
+<meta name="description" content="TradeFront designs fast, modern websites with online booking for HVAC, plumbing, electrical and other home service businesses across the United States.">
+<meta property="og:title" content="TradeFront | Modern websites for the trades">
+<meta property="og:description" content="Fast, modern websites with online booking for HVAC, plumbing, electrical and other home service businesses.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0A1C34">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230A1C34'/%3E%3Cpath d='M14 26 L32 14 L50 26' fill='none' stroke='%23FF8A24' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M22 34 H42 M32 34 V52' fill='none' stroke='%23fff' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --navy: #163458;
+    --navy-deep: #0A1C34;
+    --orange: #FF8A24;
+    --ink: #12233A;
+    --muted: #55657A;
+    --line: #E3E8EF;
+    --paper: #F6F8FB;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: #fff;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  a { color: inherit; }
+
+  header.top {
+    background: linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
+    color: #fff;
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.3rem; letter-spacing: -0.02em; text-decoration: none; }
+  .brand svg { width: 40px; height: 40px; }
+  .brand span b { color: var(--orange); font-weight: 800; }
+  .nav nav a { margin-left: 28px; text-decoration: none; font-size: 0.95rem; opacity: 0.85; }
+  .nav nav a:hover { opacity: 1; }
+
+  .hero { padding: 72px 0 96px; max-width: 760px; }
+  .eyebrow { color: var(--orange); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; }
+  h1 { font-size: clamp(2.2rem, 5.4vw, 3.6rem); line-height: 1.08; letter-spacing: -0.03em; margin: 14px 0 20px; }
+  .hero p { font-size: 1.2rem; color: #C9D5E4; margin: 0 0 32px; max-width: 620px; }
+  .btn {
+    display: inline-block; background: var(--orange); color: var(--navy-deep);
+    font-weight: 700; padding: 14px 26px; border-radius: 10px; text-decoration: none;
+  }
+  .btn:hover { filter: brightness(1.06); }
+  .btn.ghost { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.35); margin-left: 12px; }
+
+  section { padding: 80px 0; }
+  section.alt { background: var(--paper); }
+  h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); letter-spacing: -0.02em; line-height: 1.2; margin: 10px 0 14px; }
+  .lead { color: var(--muted); font-size: 1.08rem; max-width: 640px; margin: 0 0 40px; }
+
+  .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 26px; }
+  .card h3 { margin: 14px 0 8px; font-size: 1.1rem; }
+  .card p { margin: 0; color: var(--muted); font-size: 0.97rem; }
+  .icon { width: 44px; height: 44px; border-radius: 10px; background: var(--navy-deep); display: grid; place-items: center; }
+  .icon svg { width: 22px; height: 22px; stroke: var(--orange); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  .steps { counter-reset: step; display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .step { counter-increment: step; border-top: 3px solid var(--orange); padding-top: 18px; }
+  .step::before { content: "0" counter(step); font-weight: 800; color: var(--navy); font-size: 1.5rem; letter-spacing: -0.02em; }
+  .step h3 { margin: 6px 0 8px; font-size: 1.1rem; }
+  .step p { margin: 0; color: var(--muted); font-size: 0.97rem; }
+
+  .trades { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 0; list-style: none; }
+  .trades li { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 9px 18px; font-weight: 600; font-size: 0.95rem; }
+
+  .cta { background: linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%); color: #fff; text-align: center; }
+  .cta p { color: #C9D5E4; max-width: 560px; margin: 0 auto; font-size: 1.08rem; }
+
+  footer { padding: 28px 0; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--line); }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+  @media (max-width: 640px) {
+    .nav nav { display: none; }
+    .hero { padding: 48px 0 64px; }
+    .btn.ghost { margin: 12px 0 0; }
+    section { padding: 56px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="nav">
+      <a class="brand" href="#" aria-label="TradeFront home">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M14 26 L32 14 L50 26" fill="none" stroke="#FF8A24" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M22 34 H42 M32 34 V52" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+        </svg>
+        <span>Trade<b>Front</b></span>
+      </a>
+      <nav>
+        <a href="#what">What you get</a>
+        <a href="#how">How it works</a>
+        <a href="#who">Who we serve</a>
+      </nav>
+    </div>
+
+    <div class="hero">
+      <div class="eyebrow">Website design for the trades</div>
+      <h1>A website that books jobs while you are out on one.</h1>
+      <p>TradeFront builds fast, modern websites for HVAC and home service businesses, with online booking built in, so customers can schedule you at any hour.</p>
+      <a class="btn" href="#how">See how it works</a>
+      <a class="btn ghost" href="#what">What you get</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="what">
+    <div class="wrap">
+      <div class="eyebrow">What you get</div>
+      <h2>Everything a service business website should do.</h2>
+      <p class="lead">Many trade websites were built years ago and never updated. We replace them with a site that looks current and makes it easy for a customer to hire you.</p>
+      <div class="grid">
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
+          <h3>Online booking</h3>
+          <p>Customers request a service call or estimate straight from your site, day or night.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+          <h3>Built for phones</h3>
+          <p>Most people search for a contractor on their phone. Your site looks right and loads quickly on every screen.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></div>
+          <h3>Tap to call</h3>
+          <p>Your phone number and a call button stay in reach on every page, so an urgent job is one tap away.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg></div>
+          <h3>Easy to find</h3>
+          <p>Clear pages for each service and the areas you cover, structured so local search can read them.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.200 9.500l6.100-.900z"/></svg></div>
+          <h3>Your reputation, up front</h3>
+          <p>Your reviews, licenses and years in business are shown where new customers will see them first.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.200 8-8 9-4.800-1-8-4.500-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>Looked after for you</h3>
+          <p>Hosting, security and updates are handled, so you never have to think about the site again.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="alt">
+    <div class="wrap">
+      <div class="eyebrow">How it works</div>
+      <h2>See your new site before you decide anything.</h2>
+      <p class="lead">We do the work first. You only move forward if you like what you see.</p>
+      <div class="steps">
+        <div class="step">
+          <h3>We build a preview</h3>
+          <p>We design a new version of your website using your real services, service area and branding.</p>
+        </div>
+        <div class="step">
+          <h3>You review it</h3>
+          <p>We send you a private link. Look it over on your own time and tell us what you would change.</p>
+        </div>
+        <div class="step">
+          <h3>We launch it</h3>
+          <p>If you like it, we make your changes, connect your domain and hand the finished site over to you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="who">
+    <div class="wrap">
+      <div class="eyebrow">Who we serve</div>
+      <h2>Built for home service businesses across the United States.</h2>
+      <p class="lead">We work only with the trades, so every site is designed around how your customers actually find and hire you.</p>
+      <ul class="trades">
+        <li>HVAC</li>
+        <li>Plumbing</li>
+        <li>Electrical</li>
+        <li>Roofing</li>
+        <li>Remodeling</li>
+        <li>Tree service</li>
+        <li>Lawn care</li>
+        <li>Pest control</li>
+        <li>Cleaning</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <h2>Good work deserves a website that shows it.</h2>
+      <p>If you received a preview link from TradeFront, reply to that message and we will take it from there.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 TradeFront</span>
+    <span>Website design for HVAC and home service businesses</span>
+  </div>
+</footer>
+
+</body>
+</html>
