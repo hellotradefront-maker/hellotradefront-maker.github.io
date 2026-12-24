@@ -230,6 +230,7 @@
   form.req .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   form.req button { width: 100%; font: inherit; font-size: 1.04rem; font-weight: 600; color: #fff; background: var(--grad); border: 0; border-radius: 999px; padding: 14px; cursor: pointer; margin-top: 4px; transition: transform .3s var(--ease), filter .3s; }
   form.req button:hover { transform: scale(1.02); filter: brightness(1.08); }
+  form.req button:disabled { opacity: .75; cursor: default; transform: none; }
   form.req .fine { font-size: .78rem; color: #86868b; margin: 14px 0 0; text-align: center; }
 
   footer { background: var(--soft); color: var(--muted); font-size: .78rem; padding: 22px 0; }
@@ -542,7 +543,8 @@
           <label for="f-email">Your email</label>
           <input id="f-email" name="email" type="email" placeholder="you@yourbusiness.com" required>
           <button type="submit">Request my free preview</button>
-          <p class="fine">This opens a ready-to-send email in your mail app.</p>
+          <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+          <p class="fine">Free preview. No obligation.</p>
         </form>
       </div>
     </div>
@@ -568,13 +570,31 @@
   (function () {
     var f = document.getElementById('req');
     if (!f) return;
+    var btn = f.querySelector('button'), fine = f.querySelector('.fine');
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       var v = function (n) { return (f.elements[n].value || '').trim(); };
       if (!v('business')) { f.elements.business.focus(); return; }
-      if (!v('email')) { f.elements.email.focus(); return; }
-      var body = 'Business: ' + v('business') + '\nTrade: ' + v('trade') + '\nLocation: ' + v('city') + '\nCurrent website: ' + v('website') + '\nReply to: ' + v('email') + '\n\nPlease send me a free preview of a new website.';
-      window.location.href = 'mailto:hello.tradefront@gmail.com?subject=' + encodeURIComponent('Free preview request: ' + v('business')) + '&body=' + encodeURIComponent(body);
+      if (!v('email') || v('email').indexOf('@') < 1) { f.elements.email.focus(); return; }
+      if (f.elements.botcheck.checked) return;
+      var data = { access_key: 'f9cec881-b598-4538-8865-5c4dd1c5696f', subject: 'Free preview request: ' + v('business'), from_name: 'TradeFront website', business: v('business'), trade: v('trade'), location: v('city'), website: v('website'), email: v('email') };
+      var mailto = function () {
+        var body = 'Business: ' + data.business + '\nTrade: ' + data.trade + '\nLocation: ' + data.location + '\nCurrent website: ' + data.website + '\nReply to: ' + data.email + '\n\nPlease send me a free preview of a new website.';
+        window.location.href = 'mailto:hello.tradefront@gmail.com?subject=' + encodeURIComponent(data.subject) + '&body=' + encodeURIComponent(body);
+      };
+      btn.disabled = true; btn.textContent = 'Sending...';
+      fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (!j.success) throw new Error('failed');
+          f.reset(); btn.textContent = 'Request sent';
+          fine.textContent = 'Thank you. We will email your free preview to you.';
+        })
+        .catch(function () {
+          btn.disabled = false; btn.textContent = 'Request my free preview';
+          fine.textContent = 'That did not go through, so we opened an email for you to send instead.';
+          mailto();
+        });
     });
   })();
 </script>
